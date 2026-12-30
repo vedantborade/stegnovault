@@ -1,4 +1,6 @@
 # StegnoVault: Secure Data Hiding Application
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=flat-square)](https://vedantborade.github.io/stegnovault/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 ### Protecting Confidential Personal Notes & Messages Using Least Significant Bit (LSB) Image Steganography
 
 **Presented By:** Vedant Borade  
