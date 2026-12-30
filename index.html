@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StegnoVault: Secure Data Hiding Application | Vedant Borade</title>
+  <meta name="description" content="StegnoVault: Protecting confidential personal notes and messages using Least Significant Bit (LSB) Image Steganography. Built by Vedant Borade for Computer Science & Security Project Defense.">
+  <meta name="keywords" content="Steganography, LSB, Python PIL, Information Hiding, Cybersecurity, Vedant Borade">
+
+  <!-- Typography: Outfit, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="brand-wrapper">
+      <div class="brand-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <div class="brand-title">Stegno<span>Vault</span></div>
+      </div>
+      <span class="brand-tag">LSB STEGANOGRAPHY v2.0</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Main Navigation">
+      <button class="nav-tab-btn active" data-tab="studio" id="tab-btn-studio">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Stego Studio
+      </button>
+      <button class="nav-tab-btn" data-tab="inspector" id="tab-btn-inspector">
+        <i class="fa-solid fa-microscope"></i> Bit Inspector
+      </button>
+      <button class="nav-tab-btn" data-tab="workflow" id="tab-btn-workflow">
+        <i class="fa-solid fa-network-wired"></i> Architecture Flow
+      </button>
+      <button class="nav-tab-btn" data-tab="code" id="tab-btn-code">
+        <i class="fa-solid fa-code"></i> Python Sandbox
+      </button>
+      <button class="nav-tab-btn" data-tab="matrix" id="tab-btn-matrix">
+        <i class="fa-solid fa-scale-balanced"></i> Crypto vs Stego
+      </button>
+      <button class="nav-tab-btn" data-tab="viva" id="tab-btn-viva">
+        <i class="fa-solid fa-graduation-cap"></i> Faculty Q&A
+      </button>
+    </nav>
+
+    <!-- Header Credentials & Deck Launcher -->
+    <div class="header-actions">
+      <div class="academic-badge">
+        <span class="dot-live"></span>
+        <span>Presented by <a href="https://github.com/vedantborade" class="author-link" title="View Vedant Borade on GitHub">Vedant Borade</a></span>
+      </div>
+      <button class="btn-slide-mode" id="btn-open-slides" title="Open Full 13-Slide Defense Presentation">
+        <i class="fa-solid fa-chalkboard-user"></i> Slide Deck (13)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-meta-chips">
+          <span class="meta-chip chip-cyan"><i class="fa-solid fa-terminal"></i> COMPUTER SCIENCE & SECURITY PROJECT</span>
+          <span class="meta-chip chip-emerald"><i class="fa-solid fa-layer-group"></i> LSB BIT SUBSTITUTION</span>
+          <span class="meta-chip"><i class="fa-solid fa-users"></i> FACULTY INTERVIEW PANEL</span>
+        </div>
+
+        <h1 class="hero-title">
+          StegnoVault: <span class="text-gradient">Secure Data Hiding</span> Application
+        </h1>
+
+        <p class="hero-subtitle">
+          Protecting Confidential Personal Notes & Messages Using <strong>Least Significant Bit (LSB) Image Steganography</strong>.
+          Embed secret ASCII binary streams directly inside digital image pixels without degrading visual quality.
+        </p>
+
+        <!-- Academic Submission Card -->
+        <div class="hero-credentials-card">
+          <div class="cred-item">
+            <span class="cred-label">Project Lead</span>
+            <span class="cred-val highlight">Vedant Borade</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-label">Evaluation Target</span>
+            <span class="cred-val">Faculty Interview Panel</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="hero-btn-demo">
+            <i class="fa-solid fa-play"></i> Run Slide 9 Viva Demo
+          </button>
+          <button class="btn-secondary" id="hero-btn-slides">
+            <i class="fa-solid fa-images"></i> View Full Slide Deck
+          </button>
+          <a href="#section-code" class="btn-accent" onclick="document.getElementById('tab-btn-code').click();">
+            <i class="fa-brands fa-python"></i> Python PIL Source
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Right: Interactive Preview Widget -->
+      <div class="hero-preview-box">
+        <div class="preview-box-header">
+          <span class="preview-box-title"><i class="fa-solid fa-shield-virus"></i> Slide 9 Demo Preview</span>
+          <span class="brand-tag">sunset.jpg</span>
+        </div>
+        <div class="hero-sample-img-wrap">
+          <img src="assets/sunset.jpg" alt="Sunset Cover Image (Slide 9)" id="hero-preview-thumb">
+          <span class="hero-sample-tag">100% Visual Stealth</span>
+        </div>
+        <div class="hero-interactive-row">
+          <div class="secret-pill">
+            <span>Hidden Note:</span>
+            <span class="txt">"Meeting at midnight in Room 404."</span>
+          </div>
+          <div style="font-size: 0.75rem; color: #94a3b8; display: flex; justify-content: space-between;">
+            <span><i class="fa-solid fa-check text-emerald"></i> LSB Red Channel</span>
+            <span><i class="fa-solid fa-lock text-cyan"></i> Delimiter 1111111111111110</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Sections -->
+  <main class="main-container">
+
+    <!-- ====================================================================
+         SECTION 1: STEGO STUDIO (LIVE ENCODE & DECODE)
+         ==================================================================== -->
+    <section class="app-section active-section" id="section-studio">
+      <div class="section-header">
+        <span class="section-badge"><i class="fa-solid fa-sliders"></i> Interactive Workspace</span>
+        <h2 class="section-title">Live Steganography Studio</h2>
+        <p class="section-desc">
+          Encode confidential personal notes invisibly into image pixels or upload an encoded stego-image to extract hidden payloads.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- ENCODE CARD -->
+        <div class="studio-card">
+          <div class="card-top">
+            <h3 class="card-top-title">
+              <i class="fa-solid fa-lock"></i> 1. Data Encoding
+            </h3>
+            <span class="card-badge text-cyan">PAYLOAD EMBEDDER</span>
+          </div>
+
+          <!-- Dropzone -->
+          <div class="dropzone" id="encode-dropzone">
+            <input type="file" id="encode-file-input" accept="image/png, image/jpeg, image/webp">
+            <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+            <div class="dropzone-text">Drop Cover Image or Click to Browse</div>
+            <div class="dropzone-hint">Supports PNG, JPG, WebP (Converted to Lossless Canvas)</div>
+          </div>
+
+          <!-- Presets -->
+          <div class="preset-row">
+            <span class="preset-label">Presets:</span>
+            <button class="chip-btn chip-active" id="chip-demo-preset" type="button">
+              <i class="fa-solid fa-sun"></i> Slide 9 Sunset Demo
+            </button>
+            <button class="chip-btn" id="chip-blank-preset" type="button" onclick="document.getElementById('encode-message').value='';">
+              <i class="fa-solid fa-eraser"></i> Clear Text
+            </button>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="image-preview-container" id="encode-preview-wrap">
+            <canvas id="encode-canvas"></canvas>
+            <div class="preview-overlay-info">
+              <span>Cover Image</span>
+              <span id="encode-img-dimensions">0 × 0 px</span>
+            </div>
+          </div>
+
+          <!-- Secret Textarea -->
+          <div class="form-group">
+            <label class="form-label" for="encode-message">
+              <span>Secret Note / Message Payload:</span>
+              <span class="count" id="char-count">0 chars</span>
+            </label>
+            <textarea class="form-textarea" id="encode-message" placeholder="Type confidential personal notes, passwords, or messages here..." rows="3">Meeting at midnight in Room 404.</textarea>
+          </div>
+
+          <!-- Dual Layer AES Toggle (Slide 10/11) -->
+          <div class="toggle-row">
+            <label class="toggle-label" for="toggle-encryption">
+              <i class="fa-solid fa-key text-cyan"></i> Enable Dual-Layer Password Cipher (Slide 10)
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="toggle-encryption">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-group" id="pwd-field-wrap" style="display: none;">
+            <label class="form-label" for="encode-password">Encryption Passphrase:</label>
+            <input type="password" class="form-input" id="encode-password" placeholder="Enter secret encryption key...">
+          </div>
+
+          <!-- Capacity Bar -->
+          <div class="capacity-card">
+            <div class="capacity-header">
+              <span>Payload vs Image Capacity:</span>
+              <span id="capacity-text">0 / 0 bytes</span>
+            </div>
+            <div class="capacity-bar">
+              <div class="capacity-fill" id="capacity-fill"></div>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-block" id="btn-run-encode" type="button">
+            <i class="fa-solid fa-shield-cat"></i> Hide Message into Image
+          </button>
+        </div>
+
+        <!-- DECODE CARD -->
+        <div class="studio-card">
+          <div class="card-top">
+            <h3 class="card-top-title">
+              <i class="fa-solid fa-unlock-keyhole"></i> 2. Data Decoding
+            </h3>
+            <span class="card-badge text-emerald">PAYLOAD EXTRACTOR</span>
+          </div>
+
+          <!-- Dropzone -->
+          <div class="dropzone" id="decode-dropzone">
+            <input type="file" id="decode-file-input" accept="image/png">
+            <i class="fa-solid fa-file-shield dropzone-icon text-emerald"></i>
+            <div class="dropzone-text">Upload Modified Stego-Image (PNG)</div>
+            <div class="dropzone-hint">Must be Lossless PNG to preserve LSB bits</div>
+          </div>
+
+          <!-- Presets -->
+          <div class="preset-row">
+            <span class="preset-label">Quick Action:</span>
+            <button class="chip-btn" id="btn-transfer-decode" type="button">
+              <i class="fa-solid fa-arrow-right-arrow-left"></i> Transfer Last Encoded Image Here
+            </button>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="image-preview-container" id="decode-preview-wrap">
+            <canvas id="decode-canvas"></canvas>
+            <div class="preview-overlay-info">
+              <span>Carrier Image</span>
+              <span id="decode-img-dimensions">Ready to Scan</span>
+            </div>
+          </div>
+
+          <!-- Decryption Password -->
+          <div class="form-group">
+            <label class="form-label" for="decode-password">Decryption Passphrase (If Password-Protected):</label>
+            <input type="password" class="form-input" id="decode-password" placeholder="Leave blank if unencrypted...">
+          </div>
+
+          <!-- Output Terminal -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Decoded Secret Output:</span>
+              <span class="card-badge text-cyan" id="decode-status-badge">WAITING FOR SCAN</span>
+            </label>
+            <div class="terminal-output" id="terminal-box">
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <span>StegnoVault Terminal Output</span>
+              </div>
+              <div class="terminal-content" id="terminal-content">// Upload an encoded PNG or click "Run Slide 9 Viva Demo" above.
+// Extracted secret messages will appear here once sentinel delimiter (1111111111111110) is detected.</div>
+            </div>
+          </div>
+
+          <button class="btn-accent btn-block" id="btn-run-decode" type="button">
+            <i class="fa-solid fa-magnifying-glass"></i> Scan & Reveal Secret Message
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS & COMPARISON DRAWER -->
+      <div class="stego-result-card" id="stego-result-card">
+        <div class="card-top">
+          <div class="card-top-title">
+            <i class="fa-solid fa-circle-check text-emerald"></i>
+            <span>Encoding Complete: Stealth Stego-Image Generated</span>
+          </div>
+          <a href="#" class="btn-primary" id="btn-download-stego" download="safe_sunset.png">
+            <i class="fa-solid fa-download"></i> Download safe_sunset.png
+          </a>
+        </div>
+
+        <div class="result-columns">
+          <div class="comparison-viewer">
+            <canvas id="comparison-canvas"></canvas>
+            <button class="viewer-toggle-btn" id="viewer-mode-btn" type="button">
+              View: Stego-Image (100% Stealth)
+            </button>
+          </div>
+
+          <div class="result-details">
+            <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: #ffffff;">Execution Telemetry</h4>
+            <div class="hero-credentials-card" style="margin-bottom: 1.25rem;">
+              <div class="cred-item">
+                <span class="cred-label">Payload Size</span>
+                <span class="cred-val highlight" id="res-payload-chars">0 characters</span>
+              </div>
+              <div class="cred-item">
+                <span class="cred-label">Bits Embedded</span>
+                <span class="cred-val" id="res-bits-embedded">0 bits</span>
+              </div>
+              <div class="cred-item">
+                <span class="cred-label">Execution Time</span>
+                <span class="cred-val" id="res-exec-time">0 ms</span>
+              </div>
+            </div>
+
+            <div class="mathematical-callout" style="margin-bottom: 1.5rem;">
+              <strong>Imperceptibility Verification:</strong> The modified Red channel values differ by at most $\pm 1$ from the original cover image ($1/255 \approx 0.39\%$). Human retinal photoreceptors cannot distinguish this variation under standard display illumination.
+            </div>
+
+            <div style="display: flex; gap: 0.75rem;">
+              <button class="btn-secondary" type="button" onclick="document.getElementById('tab-btn-inspector').click();">
+                <i class="fa-solid fa-microscope"></i> Inspect Pixel Bits
+              </button>
+              <button class="btn-secondary" type="button" id="btn-test-decode-direct" onclick="document.getElementById('btn-transfer-decode').click(); document.getElementById('btn-run-decode').click();">
+                <i class="fa-solid fa-vial"></i> Instant Verification Test
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: BIT-LEVEL INSPECTOR (MODULE 2)
+         ==================================================================== -->
+    <section class="app-section" id="section-inspector">
+      <div class="section-header">
+        <span class="section-badge"><i class="fa-solid fa-microscope"></i> Pixel Telemetry</span>
+        <h2 class="section-title">Interactive Bit-Level Inspector</h2>
+        <p class="section-desc">
+          Click anywhere on the image canvas to inspect its 8-bit binary representation per channel and see exactly how the 8th bit (LSB) changes.
+        </p>
+      </div>
+
+      <div class="inspector-card">
+        <div class="inspector-grid">
+          <!-- Interactive Reticle Canvas -->
+          <div class="inspector-canvas-wrap">
+            <canvas id="inspector-canvas"></canvas>
+            <div class="inspector-crosshair-badge" id="inspector-coord-badge">Pixel: (0, 0)</div>
+          </div>
+
+          <!-- Bit Matrix Telemetry -->
+          <div class="bit-matrix-panel">
+            <!-- Original Pixel -->
+            <div class="pixel-detail-box">
+              <div class="pixel-title">
+                <span>Original Cover Pixel</span>
+                <span class="brand-tag">BEFORE ENCODING</span>
+              </div>
+              <div class="rgb-swatch-row">
+                <div class="color-swatch" id="inspect-orig-swatch"></div>
+                <div class="rgb-vals">
+                  <span class="val-channel channel-r">R: <strong id="inspect-orig-r">0</strong></span>
+                  <span class="val-channel channel-g">G: <strong id="inspect-orig-g">0</strong></span>
+                  <span class="val-channel channel-b">B: <strong id="inspect-orig-b">0</strong></span>
+                </div>
+              </div>
+              <div class="bit-cells-container">
+                <span class="bit-channel-label">Red Channel 8-Bit Binary Stream:</span>
+                <div class="bit-cells-row" id="orig-r-bits"></div>
+                <span class="bit-channel-label">Green Channel:</span>
+                <div class="bit-cells-row" id="orig-g-bits"></div>
+                <span class="bit-channel-label">Blue Channel:</span>
+                <div class="bit-cells-row" id="orig-b-bits"></div>
+              </div>
+            </div>
+
+            <!-- Stego Pixel -->
+            <div class="pixel-detail-box">
+              <div class="pixel-title">
+                <span>Stego-Image Pixel</span>
+                <span class="brand-tag text-emerald">AFTER LSB EMBEDDING</span>
+              </div>
+              <div class="rgb-swatch-row">
+                <div class="color-swatch" id="inspect-stego-swatch"></div>
+                <div class="rgb-vals">
+                  <span class="val-channel channel-r">R: <strong id="inspect-stego-r">0</strong></span>
+                  <span class="val-channel channel-g">G: <strong id="inspect-stego-g">0</strong></span>
+                  <span class="val-channel channel-b">B: <strong id="inspect-stego-b">0</strong></span>
+                </div>
+              </div>
+              <div class="bit-cells-container">
+                <span class="bit-channel-label">Red Channel (8th Bit Modified):</span>
+                <div class="bit-cells-row" id="stego-r-bits"></div>
+                <span class="bit-channel-label">Green Channel (Preserved):</span>
+                <div class="bit-cells-row" id="stego-g-bits"></div>
+                <span class="bit-channel-label">Blue Channel (Preserved):</span>
+                <div class="bit-cells-row" id="stego-b-bits"></div>
+              </div>
+            </div>
+
+            <!-- Mathematical Callout -->
+            <div class="mathematical-callout">
+              <i class="fa-solid fa-calculator text-emerald"></i>
+              <strong>Mathematical Variance Formula:</strong>
+              <div>Absolute Color Delta: $\Delta R = |R_{\text{orig}} - R_{\text{stego}}| =$ <strong id="math-delta-r">0</strong> unit</div>
+              <div>Perceptual Deviation: <strong id="math-pct-change">0.000%</strong> of full color gamut $(256)$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: ARCHITECTURE & WORKFLOW (SLIDES 6 & 7)
+         ==================================================================== -->
+    <section class="app-section" id="section-workflow">
+      <div class="section-header">
+        <span class="section-badge"><i class="fa-solid fa-network-wired"></i> Engineering Pipeline</span>
+        <h2 class="section-title">Application Workflow & Architecture</h2>
+        <p class="section-desc">
+          From user plaintext to binary bitstream, pixel substitution, and lossless delivery (from Slides 6 & 7).
+        </p>
+      </div>
+
+      <div class="pipeline-track">
+        <!-- Step 1 -->
+        <div class="pipeline-step-card">
+          <div class="step-num-badge">1</div>
+          <h3 class="step-title">Input</h3>
+          <p class="step-desc">
+            User enters secret text message & selects an ordinary cover image (e.g. <code>sunset.jpg</code>).
+          </p>
+          <div class="step-meta-code">image_path, secret_message</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pipeline-step-card">
+          <div class="step-num-badge">2</div>
+          <h3 class="step-title">Binary Prep</h3>
+          <p class="step-desc">
+            Text converted to 8-bit ASCII binary stream, and trailing 16-bit sentinel sequence is appended.
+          </p>
+          <div class="step-meta-code">binary_msg + '1111111111111110'</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pipeline-step-card">
+          <div class="step-num-badge">3</div>
+          <h3 class="step-title">LSB Embed</h3>
+          <p class="step-desc">
+            Iterates pixels sequentially; overwrites Least Significant Bit of Red channel with payload bits.
+          </p>
+          <div class="step-meta-code">r = (r & ~1) | bit</div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="pipeline-step-card">
+          <div class="step-num-badge">4</div>
+          <h3 class="step-title">Output</h3>
+          <p class="step-desc">
+            Saves lossless <code>safe_sunset.png</code>. Extract module reads back original text instantly.
+          </p>
+          <div class="step-meta-code">image.save(output_path, 'PNG')</div>
+        </div>
+      </div>
+
+      <!-- Delimiter Showcase Card -->
+      <div class="delimiter-highlight-card">
+        <div>
+          <span class="section-badge"><i class="fa-solid fa-flag-checkered"></i> Sentinel Marker</span>
+          <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem; color: #ffffff;">The 16-Bit Binary Delimiter Marking</h3>
+          <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+            To ensure precise decoding, the message ends with a unique 16-bit sentinel sequence. During extraction, StegnoVault scans LSB bits sequentially until encountering this exact pattern, stopping extraction cleanly without reading meaningless image noise or unallocated memory.
+          </p>
+          <div style="font-size: 0.82rem; color: #94a3b8;">
+            <i class="fa-solid fa-shield-halved text-cyan"></i> Prevents memory overflow & eliminates null byte trailing artifacts.
+          </div>
+        </div>
+        <div>
+          <div class="sentinel-stream-box">
+            <span style="font-size: 0.7rem; color: #94a3b8; display: block; margin-bottom: 4px;">SENTINEL DELIMITER:</span>
+            1111111111111110
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: PYTHON IMPLEMENTATION SANDBOX (SLIDE 8)
+         ==================================================================== -->
+    <section class="app-section" id="section-code">
+      <div class="section-header">
+        <span class="section-badge"><i class="fa-brands fa-python"></i> Source Implementation</span>
+        <h2 class="section-title">Core Python Implementation Logic</h2>
+        <p class="section-desc">
+          Verbatim implementation code from Slide 8 using Python 3 and Pillow (PIL).
+        </p>
+      </div>
+
+      <div class="python-sandbox-grid">
+        <div class="code-editor-card">
+          <div class="editor-topbar">
+            <div class="editor-title">
+              <i class="fa-brands fa-python text-cyan"></i>
+              <span>stegnovault.py</span>
+            </div>
+            <div class="editor-actions">
+              <button class="btn-icon-sm" id="btn-copy-python" type="button">
+                <i class="fa-solid fa-copy"></i> Copy Code
+              </button>
+              <a href="stegnovault.py" class="btn-icon-sm" download="stegnovault.py">
+                <i class="fa-solid fa-download"></i> Download .py
+              </a>
+            </div>
+          </div>
+          <pre class="code-body" id="python-source-code"><code><span class="code-keyword">from</span> PIL <span class="code-keyword">import</span> Image
+
+<span class="code-keyword">def</span> <span class="code-fn">hide_message</span>(image_path, secret_message, output_path):
+    image = Image.<span class="code-fn">open</span>(image_path)
+    
+    <span class="code-comment"># Step 1: Convert text to 8-bit binary + 16-bit sentinel delimiter</span>
+    binary_msg = <span class="code-str">''</span>.<span class="code-fn">join</span>([<span class="code-fn">format</span>(<span class="code-fn">ord</span>(i), <span class="code-str">'08b'</span>) <span class="code-keyword">for</span> i <span class="code-keyword">in</span> secret_message]) + <span class="code-str">'1111111111111110'</span>
+    
+    pixels = image.<span class="code-fn">load</span>()
+    data_index = <span class="code-num">0</span>
+    
+    <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-fn">range</span>(image.width):
+        <span class="code-keyword">for</span> y <span class="code-keyword">in</span> <span class="code-fn">range</span>(image.height):
+            r, g, b = pixels[x, y][:<span class="code-num">3</span>]
+            
+            <span class="code-keyword">if</span> data_index &lt; <span class="code-fn">len</span>(binary_msg):
+                <span class="code-comment"># Modify LSB bit of Red channel</span>
+                r = (r &amp; ~<span class="code-num">1</span>) | <span class="code-fn">int</span>(binary_msg[data_index])
+                data_index += <span class="code-num">1</span>
+                pixels[x, y] = (r, g, b)
+                
+            <span class="code-keyword">if</span> data_index &gt;= <span class="code-fn">len</span>(binary_msg):
+                <span class="code-keyword">break</span>
+        <span class="code-keyword">if</span> data_index &gt;= <span class="code-fn">len</span>(binary_msg):
+            <span class="code-keyword">break</span>
+            
+    image.<span class="code-fn">save</span>(output_path, <span class="code-str">'PNG'</span>)
+    <span class="code-keyword">return</span> <span class="code-keyword">True</span></code></pre>
+        </div>
+
+        <div class="python-notes-panel">
+          <div class="note-box">
+            <h4 class="note-box-title"><i class="fa-solid fa-microchip"></i> Bitwise Operation Analysis</h4>
+            <p class="note-box-text">
+              <code>r = (r & ~1) | int(bit)</code><br><br>
+              1. <code>~1</code> creates the mask <code>...11111110</code>.<br>
+              2. <code>r & ~1</code> zeroes out the lowest (8th) bit while preserving the upper 7 bits.<br>
+              3. <code>| int(bit)</code> writes the payload bit (0 or 1) cleanly without branching.
+            </p>
+          </div>
+
+          <div class="note-box">
+            <h4 class="note-box-title"><i class="fa-solid fa-file-image"></i> Why Lossless PNG is Mandatory</h4>
+            <p class="note-box-text">
+              JPEG applies lossy Discrete Cosine Transform (DCT) quantization during compression, which scrambles subtle pixel values. PNG uses lossless DEFLATE compression, guaranteeing 100% bit-accurate LSB recovery.
+            </p>
+          </div>
+
+          <div class="note-box">
+            <h4 class="note-box-title"><i class="fa-solid fa-terminal"></i> CLI Execution Command</h4>
+            <p class="note-box-text text-mono" style="font-size: 0.8rem; color: #38bdf8;">
+              python stegnovault.py demo<br>
+              python stegnovault.py encode sunset.jpg "secret" safe.png
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: CRYPTO VS STEGO (SLIDE 10)
+         ==================================================================== -->
+    <section class="app-section" id="section-matrix">
+      <div class="section-header">
+        <span class="section-badge"><i class="fa-solid fa-scale-balanced"></i> Comparative Security Analysis</span>
+        <h2 class="section-title">Cryptography vs Steganography</h2>
+        <p class="section-desc">
+          Understanding the philosophical and practical divergence between data scrambling and data concealment (Slide 10).
+        </p>
+      </div>
+
+      <div class="comparison-matrix-card">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Evaluation Parameter</th>
+              <th>Cryptography (Traditional)</th>
+              <th>Steganography (StegnoVault)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="param-name">Core Objective</td>
+              <td class="crypto-val">Make message unreadable (scrambled into ciphertext).</td>
+              <td class="stego-val">Make message existence completely invisible.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Data Appearance</td>
+              <td class="crypto-val">Gibberish text / Ciphertext (e.g., <code>%8f#a9!0x9b</code>).</td>
+              <td class="stego-val">Normal photo, image, or media file.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Attacker Awareness</td>
+              <td class="crypto-val">Attacker knows secret data exists and targets it.</td>
+              <td class="stego-val">Attacker has no clue data is hidden.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Primary Risk</td>
+              <td class="crypto-val">Arouses immediate suspicion; subject to cryptanalysis.</td>
+              <td class="stego-val">File format conversion or lossy recompression (JPEG).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Optimal Defense Banner -->
+      <div class="dual-layer-banner">
+        <div class="dual-layer-text">
+          <h4><i class="fa-solid fa-shield-halved text-cyan"></i> Optimal Dual-Layer Defense Architecture</h4>
+          <p>
+            Best-in-class defense combines both paradigms: First encrypt confidential personal notes using AES-256 ciphering, then embed the resulting ciphertext into digital pixels via StegnoVault. Even if steganographic presence is detected, the payload remains uncrackable.
+          </p>
+        </div>
+        <button class="btn-primary" type="button" onclick="document.getElementById('tab-btn-studio').click(); document.getElementById('toggle-encryption').checked = true; document.getElementById('pwd-field-wrap').style.display='block';">
+          <i class="fa-solid fa-shield-virus"></i> Test Dual-Layer Mode
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: FACULTY VIVA GUIDE & Q&A (SLIDE 12)
+         ==================================================================== -->
+    <section class="app-section" id="section-viva">
+      <div class="section-header">
+        <span class="section-badge"><i class="fa-solid fa-graduation-cap"></i> Defense Preparation</span>
+        <h2 class="section-title">Faculty Interview Q&A Guide</h2>
+        <p class="section-desc">
+          Prepared answers for expected technical questions from the interview panel (Slide 12).
+        </p>
+      </div>
+
+      <div class="qa-grid">
+        <!-- Q1 -->
+        <div class="qa-card">
+          <div class="qa-question">
+            <i class="fa-solid fa-circle-question qa-icon-q"></i>
+            <span>Q1: What is the fundamental difference between Cryptography and Steganography?</span>
+          </div>
+          <div class="qa-answer">
+            "Cryptography scrambles a message so nobody can read it, whereas steganography hides the message entirely so nobody even knows it exists."
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="qa-card">
+          <div class="qa-question">
+            <i class="fa-solid fa-circle-question qa-icon-q"></i>
+            <span>Q2: What is the technical mechanism of LSB hiding?</span>
+          </div>
+          <div class="qa-answer">
+            "It modifies the Least Significant Bit (LSB) of pixel RGB channels. Because changing 1 bit alters color intensity by at most 1/255th (0.39%), changes are imperceptible to human eyes."
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="qa-card">
+          <div class="qa-question">
+            <i class="fa-solid fa-circle-question qa-icon-q"></i>
+            <span>Q3: Why must the output image be saved in PNG instead of JPEG?</span>
+          </div>
+          <div class="qa-answer">
+            "JPEG utilizes lossy compression algorithms (Discrete Cosine Transform) which discard high-frequency color variations and alter pixel values, destroying LSB payloads. PNG uses lossless DEFLATE compression, preserving every bit."
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="qa-card">
+          <div class="qa-question">
+            <i class="fa-solid fa-circle-question qa-icon-q"></i>
+            <span>Q4: What is the purpose of the 16-bit sentinel delimiter (1111111111111110)?</span>
+          </div>
+          <div class="qa-answer">
+            "Images have hundreds of thousands of pixels. The delimiter acts as an End-Of-File (EOF) marker so the decoder stops reading immediately after the message, avoiding garbage characters from trailing image noise."
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="qa-card">
+          <div class="qa-question">
+            <i class="fa-solid fa-circle-question qa-icon-q"></i>
+            <span>Q5: How do you calculate the maximum payload capacity of an image?</span>
+          </div>
+          <div class="qa-answer">
+            "Max Capacity = $\lfloor (Width \times Height \times \text{Channels}) / 8 \rfloor - \text{Delimiter Bytes}$. For a 1200×800 image using only the Red channel, it holds $(960,000 / 8) - 2 = 119,998$ characters."
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="qa-card">
+          <div class="qa-question">
+            <i class="fa-solid fa-circle-question qa-icon-q"></i>
+            <span>Q6: What are the future scope enhancements planned for StegnoVault?</span>
+          </div>
+          <div class="qa-answer">
+            "1. Native AES-256 password-based pre-encryption for dual-layer security.<br>
+            2. Multi-Format Steganography for Audio (.mp3) and Video (.mp4) carrier files.<br>
+            3. Encrypted Cloud Vault synchronization for secure decentralized storage."
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       MODULE 7: FULL PRESENTATION SLIDE DECK MODAL (13 SLIDES)
+       ====================================================================== -->
+  <div class="presentation-container" id="presentation-modal" role="dialog" aria-modal="true" aria-label="Slide Presentation Deck">
+    <div class="deck-nav-bar">
+      <div class="deck-nav-brand">
+        <i class="fa-solid fa-shield-halved text-cyan"></i>
+        <span>StegnoVault // Faculty Defense Deck</span>
+      </div>
+
+      <div class="deck-controls">
+        <button class="deck-btn" id="btn-slide-prev" title="Previous Slide (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
+        <span class="slide-counter" id="slide-counter-display">1 / 13</span>
+        <button class="deck-btn" id="btn-slide-next" title="Next Slide (Right Arrow or Space)"><i class="fa-solid fa-chevron-right"></i></button>
+        <button class="deck-btn" id="btn-close-presentation" title="Exit Presentation (Esc)" style="margin-left: 1rem;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="slide-viewport">
+
+      <!-- SLIDE 1: Title Slide -->
+      <article class="slide-card-presentation current-slide" data-slide="1">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-shield-cat"></i> COMPUTER SCIENCE & SECURITY PROJECT</div>
+          <h2 class="slide-pres-title">StegnoVault: Secure Data Hiding Application</h2>
+        </div>
+        <p style="font-size: 1.35rem; color: #cbd5e1; margin-bottom: 2.5rem;">
+          Protecting Confidential Personal Notes & Messages Using Least Significant Bit (LSB) Image Steganography
+        </p>
+        <div class="hero-credentials-card" style="background: rgba(15, 23, 42, 0.9);">
+          <div class="cred-item">
+            <span class="cred-label">Presented By</span>
+            <span class="cred-val highlight" style="font-size: 1.15rem;">Vedant Borade</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-label">Target Audience</span>
+            <span class="cred-val" style="font-size: 1.15rem;">Faculty Interview Panel</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2: Introduction & Core Concept -->
+      <article class="slide-card-presentation" data-slide="2">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-lightbulb"></i> FUNDAMENTALS</div>
+          <h2 class="slide-pres-title">Introduction & Core Concept</h2>
+        </div>
+        <div class="studio-grid" style="gap: 2rem;">
+          <div class="note-box" style="padding: 2rem;">
+            <h3 style="color: var(--accent-cyan); font-size: 1.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-box-archive"></i> What is StegnoVault?</h3>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.7;">
+              StegnoVault is a security application designed to hide confidential text notes directly inside regular cover image files (such as PNG or JPEG).<br><br>
+              Rather than leaving sensitive notes in readable text files or plain chats, StegnoVault embeds the payload invisibly into digital image pixels without degrading image quality.
+            </p>
+          </div>
+          <div class="note-box" style="padding: 2rem;">
+            <h3 style="color: var(--accent-emerald); font-size: 1.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-landmark"></i> Core Steganography Principle</h3>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.7;">
+              Steganography comes from the Greek words <em>steganos</em> (covered) and <em>graphia</em> (writing). Unlike cryptography which scrambles text into readable gibberish, steganography <strong>hides the very existence</strong> of the secret message.<br><br>
+              To any casual observer or unauthorized individual, the resulting file appears as a standard, harmless picture.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3: Problem Statement -->
+      <article class="slide-card-presentation" data-slide="3">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-triangle-exclamation text-amber"></i> MOTIVATION</div>
+          <h2 class="slide-pres-title">Problem Statement</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center;">
+          <div>
+            <p style="font-size: 1.15rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 1.5rem;">
+              Traditional messaging and file storage applications leave sensitive personal notes exposed to anyone who gains access to the device or intercepts the communication channel.
+            </p>
+            <p style="font-size: 1.15rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 2rem;">
+              Standard text files (<code>.txt</code>, <code>.docx</code>) and unencrypted chat logs are easily searched, copied, and read in plain sight.
+            </p>
+            <div class="mathematical-callout" style="padding: 1.5rem; background: rgba(244, 63, 94, 0.1); border-color: #f43f5e;">
+              <h4 style="color: #f43f5e; font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-bullseye"></i> The Solution Needed</h4>
+              <p style="color: #f1f5f9; font-size: 1rem;">
+                A localized, secure application that ensures data privacy by embedding secret messages into carrier images—rendering confidential data completely invisible.
+              </p>
+            </div>
+          </div>
+          <div>
+            <img src="assets/cyber_shield.webp" alt="Cyber Security Shield" style="width: 100%; border-radius: var(--radius-md); box-shadow: 0 0 30px rgba(0, 242, 254, 0.3); border: 1px solid var(--accent-cyan);">
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4: Key Application Features -->
+      <article class="slide-card-presentation" data-slide="4">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-cubes"></i> CORE CAPABILITIES</div>
+          <h2 class="slide-pres-title">Key Application Features</h2>
+        </div>
+        <div class="studio-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+          <div class="note-box" style="padding: 1.75rem;">
+            <div class="step-num-badge" style="margin-bottom: 1rem;"><i class="fa-solid fa-lock"></i></div>
+            <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.75rem;">1. Data Encoding</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6;">
+              Takes user secret text and an ordinary cover image. Converts text to binary and embeds bit data directly into pixel values, producing a stealth "Stego-Image".
+            </p>
+          </div>
+          <div class="note-box" style="padding: 1.75rem;">
+            <div class="step-num-badge" style="margin-bottom: 1rem; border-color: var(--accent-emerald); color: var(--accent-emerald);"><i class="fa-solid fa-key"></i></div>
+            <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.75rem;">2. Data Decoding</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6;">
+              Uploads modified stego-images back into StegnoVault. Scans the underlying pixel bits, reconstructs binary payloads, and reveals secret notes seamlessly.
+            </p>
+          </div>
+          <div class="note-box" style="padding: 1.75rem;">
+            <div class="step-num-badge" style="margin-bottom: 1rem; border-color: var(--accent-purple); color: var(--accent-purple);"><i class="fa-solid fa-desktop"></i></div>
+            <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.75rem;">3. Intuitive GUI</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6;">
+              Features a responsive dashboard built with Python (Streamlit / Tkinter) allowing one-click file uploads, real-time image previews, and instant message rendering.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 5: Technology Stack & Environment -->
+      <article class="slide-card-presentation" data-slide="5">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-layer-group"></i> SPECIFICATION</div>
+          <h2 class="slide-pres-title">Technology Stack & Environment</h2>
+        </div>
+        <table class="matrix-table" style="font-size: 1.05rem;">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Technology Chosen</th>
+              <th>Purpose & Role in Project</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="param-name">Language</td>
+              <td class="stego-val">Python 3.x</td>
+              <td>Core programming language offering robust data manipulation and clean syntax.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Image Processing</td>
+              <td class="stego-val">Pillow (PIL) / OpenCV</td>
+              <td>Performs low-level pixel access, RGB matrix manipulation, and image saving.</td>
+            </tr>
+            <tr>
+              <td class="param-name">User Interface</td>
+              <td class="stego-val">Streamlit / Tkinter</td>
+              <td>Renders interactive web/desktop GUI for easy secret text input and file selection.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Environment</td>
+              <td class="stego-val">VS Code / VirtualEnv</td>
+              <td>IDE environment for rapid module development, debugging, and testing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- SLIDE 6: Technical Mechanism: LSB Method -->
+      <article class="slide-card-presentation" data-slide="6">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-microchip"></i> DEEP DIVE</div>
+          <h2 class="slide-pres-title">Technical Mechanism: LSB Method</h2>
+        </div>
+        <div class="studio-grid" style="gap: 2rem;">
+          <div class="note-box" style="padding: 2rem;">
+            <h3 style="color: var(--accent-cyan); font-size: 1.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-circle-dot"></i> Least Significant Bit (LSB)</h3>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.7;">
+              Digital images consist of pixels with Red, Green, Blue (RGB) values ranging from 0 to 255 (8-bit binary per channel).<br><br>
+              Changing the 8th bit (the <em>Least Significant Bit</em>) alters the color value by at most 1 unit (e.g., from 240 to 241). This microscopic change is imperceptible to human eyes.
+            </p>
+          </div>
+          <div class="note-box" style="padding: 2rem;">
+            <h3 style="color: var(--accent-emerald); font-size: 1.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-flag"></i> Binary Delimiter Marking</h3>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.7;">
+              To ensure precise decoding, the message is converted to an 8-bit binary stream ending with a unique 16-bit sentinel sequence (<code>1111111111111110</code>).<br><br>
+              During decoding, the app reads LSB bits sequentially until encountering this delimiter, stopping extraction cleanly without reading image noise.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7: Application Workflow & Architecture -->
+      <article class="slide-card-presentation" data-slide="7">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-diagram-project"></i> DATA FLOW</div>
+          <h2 class="slide-pres-title">Application Workflow & Architecture</h2>
+        </div>
+        <div class="pipeline-track" style="margin-top: 2rem;">
+          <div class="pipeline-step-card">
+            <div class="step-num-badge">1</div>
+            <h3 class="step-title">Step 1: Input</h3>
+            <p class="step-desc">User enters secret text message & selects cover image (sunset.jpg).</p>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="step-num-badge">2</div>
+            <h3 class="step-title">Step 2: Binary Prep</h3>
+            <p class="step-desc">Text converted to ASCII binary stream + trailing delimiter appended.</p>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="step-num-badge">3</div>
+            <h3 class="step-title">Step 3: LSB Embed</h3>
+            <p class="step-desc">Iterates pixels; overwrites LSB bit of Red channel with payload bits.</p>
+          </div>
+          <div class="pipeline-step-card">
+            <div class="step-num-badge">4</div>
+            <h3 class="step-title">Step 4: Output</h3>
+            <p class="step-desc">Saves safe_sunset.png. Extract module reads back original text instantly.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 8: Core Python Implementation Logic -->
+      <article class="slide-card-presentation" data-slide="8">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-brands fa-python"></i> CODE LOGIC</div>
+          <h2 class="slide-pres-title">Core Python Implementation Logic</h2>
+        </div>
+        <pre class="code-body" style="background: #020617; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-size: 0.95rem;"><code><span class="code-keyword">from</span> PIL <span class="code-keyword">import</span> Image
+
+<span class="code-keyword">def</span> <span class="code-fn">hide_message</span>(image_path, secret_message, output_path):
+    image = Image.<span class="code-fn">open</span>(image_path)
+    <span class="code-comment"># Step 1: Convert text to 8-bit binary + 16-bit delimiter</span>
+    binary_msg = <span class="code-str">''</span>.<span class="code-fn">join</span>([<span class="code-fn">format</span>(<span class="code-fn">ord</span>(i), <span class="code-str">'08b'</span>) <span class="code-keyword">for</span> i <span class="code-keyword">in</span> secret_message]) + <span class="code-str">'1111111111111110'</span>
+    pixels = image.<span class="code-fn">load</span>()
+    data_index = <span class="code-num">0</span>
+    <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-fn">range</span>(image.width):
+        <span class="code-keyword">for</span> y <span class="code-keyword">in</span> <span class="code-fn">range</span>(image.height):
+            r, g, b = pixels[x, y][:<span class="code-num">3</span>]
+            <span class="code-keyword">if</span> data_index &lt; <span class="code-fn">len</span>(binary_msg):
+                <span class="code-comment"># Modify LSB bit of Red channel</span>
+                r = (r &amp; ~<span class="code-num">1</span>) | <span class="code-fn">int</span>(binary_msg[data_index])
+                data_index += <span class="code-num">1</span>
+                pixels[x, y] = (r, g, b)
+            <span class="code-keyword">if</span> data_index &gt;= <span class="code-fn">len</span>(binary_msg): <span class="code-keyword">break</span>
+        <span class="code-keyword">if</span> data_index &gt;= <span class="code-fn">len</span>(binary_msg): <span class="code-keyword">break</span>
+    image.<span class="code-fn">save</span>(output_path)</code></pre>
+      </article>
+
+      <!-- SLIDE 9: Practical Demonstration Scenario -->
+      <article class="slide-card-presentation" data-slide="9">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-flask"></i> DEMONSTRATION</div>
+          <h2 class="slide-pres-title">Practical Demonstration Scenario</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="secret-pill" style="padding: 1rem;">
+              <span>Original Cover Image:</span>
+              <strong style="color: #ffffff;">sunset.jpg</strong>
+            </div>
+            <div class="secret-pill" style="padding: 1rem;">
+              <span>Secret Note Input:</span>
+              <span class="txt">"Meeting at midnight in Room 404."</span>
+            </div>
+            <div class="secret-pill" style="padding: 1rem;">
+              <span>Encoding Process:</span>
+              <span style="color: var(--accent-emerald);">LSB bit substitution in milliseconds</span>
+            </div>
+            <div class="secret-pill" style="padding: 1rem;">
+              <span>Output File:</span>
+              <strong style="color: var(--accent-cyan);">safe_sunset.png (100% Identical)</strong>
+            </div>
+            <div class="secret-pill" style="padding: 1rem;">
+              <span>Decoding Verification:</span>
+              <span style="color: var(--accent-emerald);">Extracts exact text cleanly</span>
+            </div>
+          </div>
+          <div>
+            <img src="assets/sunset.jpg" alt="Sunset Cover" style="width: 100%; border-radius: var(--radius-md); box-shadow: 0 0 30px rgba(0, 0, 0, 0.7); border: 1px solid var(--accent-cyan);">
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 10: Cryptography vs Steganography -->
+      <article class="slide-card-presentation" data-slide="10">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-scale-balanced"></i> COMPARISON</div>
+          <h2 class="slide-pres-title">Cryptography vs Steganography</h2>
+        </div>
+        <table class="matrix-table" style="font-size: 1.05rem;">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Cryptography</th>
+              <th>Steganography (StegnoVault)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="param-name">Core Objective</td>
+              <td class="crypto-val">Make message unreadable (scrambled).</td>
+              <td class="stego-val">Make message existence invisible.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Data Appearance</td>
+              <td class="crypto-val">Gibberish text / Ciphertext (e.g., %8f#a9!).</td>
+              <td class="stego-val">Normal photo, image, or media file.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Attacker Awareness</td>
+              <td class="crypto-val">Attacker knows secret data exists.</td>
+              <td class="stego-val">Attacker has no clue data is hidden.</td>
+            </tr>
+            <tr>
+              <td class="param-name">Optimal Defense</td>
+              <td colspan="2" style="color: #38bdf8; font-weight: 700;">Combined Dual-Layer: Encrypt message first using AES, then embed inside image via StegnoVault.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- SLIDE 11: Conclusion & Future Scope -->
+      <article class="slide-card-presentation" data-slide="11">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-rocket"></i> SUMMARY & ROADMAP</div>
+          <h2 class="slide-pres-title">Conclusion & Future Scope</h2>
+        </div>
+        <div class="studio-grid" style="gap: 2rem;">
+          <div class="note-box" style="padding: 2rem;">
+            <h3 style="color: var(--accent-cyan); font-size: 1.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-flag-checkered"></i> Project Conclusion</h3>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.7;">
+              Successfully built a localized, secure note-taking application using Python and image steganography.<br><br>
+              Demonstrated practical application of computer science fundamentals, binary bitwise operations, RGB pixel manipulation, and cybersecurity concepts.
+            </p>
+          </div>
+          <div class="note-box" style="padding: 2rem;">
+            <h3 style="color: var(--accent-emerald); font-size: 1.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-arrows-split-up-and-left"></i> Future Scope & Enhancements</h3>
+            <ol style="color: #cbd5e1; font-size: 1rem; line-height: 1.8; padding-left: 1.25rem;">
+              <li><strong>AES-256 Encryption:</strong> Add password-based ciphering before LSB embedding for dual-layer security.</li>
+              <li><strong>Multi-Format Steganography:</strong> Expand hiding mechanisms to Audio (.mp3) and Video (.mp4) carrier files.</li>
+              <li><strong>Cloud Vault Sync:</strong> Integrate encrypted cloud backup storage for stego-images.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 12: Faculty Interview Q&A Guide -->
+      <article class="slide-card-presentation" data-slide="12">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-comments"></i> VIVA PREPARATION</div>
+          <h2 class="slide-pres-title">Faculty Interview Q&A Guide</h2>
+        </div>
+        <div class="studio-grid" style="gap: 2rem;">
+          <div class="note-box" style="padding: 2rem;">
+            <h4 style="color: var(--accent-cyan); font-size: 1.15rem; margin-bottom: 0.75rem;"><i class="fa-solid fa-circle-question"></i> Q: Crypto vs Stego Difference?</h4>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; font-style: italic;">
+              "Cryptography scrambles a message so nobody can read it, whereas steganography hides the message entirely so nobody even knows it exists."
+            </p>
+          </div>
+          <div class="note-box" style="padding: 2rem;">
+            <h4 style="color: var(--accent-emerald); font-size: 1.15rem; margin-bottom: 0.75rem;"><i class="fa-solid fa-circle-question"></i> Q: Technical Hiding Mechanism?</h4>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; font-style: italic;">
+              "It modifies the Least Significant Bit (LSB) of pixel RGB channels. Because changing 1 bit alters color intensity by 1/255th, changes are imperceptible to human eyes."
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 13: Image Sources -->
+      <article class="slide-card-presentation" data-slide="13">
+        <div class="slide-pres-header">
+          <div class="slide-pres-category"><i class="fa-solid fa-quote-right"></i> REFERENCES</div>
+          <h2 class="slide-pres-title">Image Sources & Citations</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="note-box" style="padding: 1.5rem;">
+            <span class="card-badge" style="margin-bottom: 0.5rem; display: inline-block;">Cyber Shield Graphic</span>
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #38bdf8; word-break: break-all;">
+              https://www.csm.tech/storage/uploads/images/8011ezgif.com-gif-maker.webp
+            </div>
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Source: www.csm.tech</div>
+          </div>
+          <div class="note-box" style="padding: 1.5rem;">
+            <span class="card-badge" style="margin-bottom: 0.5rem; display: inline-block;">Cover Image (sunset.jpg)</span>
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #38bdf8; word-break: break-all;">
+              https://plus.unsplash.com/premium_photo-1673697239909-e11521d1ba94?fm=jpg&q=60&w=3000
+            </div>
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Source: unsplash.com</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Slide Deck Bottom Progress Bar -->
+    <div class="slide-deck-bottom-bar">
+      <div class="slide-deck-progress" id="slide-deck-progress"></div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-credits">
+        <strong>StegnoVault</strong> &mdash; Least Significant Bit (LSB) Image Steganography Application.<br>
+        Developed & Presented by <strong>Vedant Borade</strong>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/vedantborade"><i class="fa-brands fa-github"></i> GitHub Profile</a>
+        <a href="stegnovault.py" download="stegnovault.py"><i class="fa-brands fa-python"></i> Download Python Script</a>
+        <a href="#section-studio" onclick="window.scrollTo({top:0, behavior:'smooth'});"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
